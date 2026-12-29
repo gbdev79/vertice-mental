@@ -1,6 +1,7 @@
 'use client';
 import { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Footer() {
   const [copiado, setCopiado] = useState(false);
@@ -39,7 +40,7 @@ export default function Footer() {
           <li className="flex items-center">
             <div 
               id="copiar-email" 
-              className="relative cursor-pointer inline-flex items-center gap-[8px] hover:scale-110 hover:text-primary transition-all duration-300"
+              className="relative cursor-pointer whitespace-nowrap inline-flex items-center gap-[8px] hover:scale-110 hover:text-primary transition-all duration-300"
               onClick={copiarEmail}
             >
               <Image src="/images/icone-email.webp" alt="Email" width={20} height={20} />
@@ -50,6 +51,13 @@ export default function Footer() {
             </div>
           </li>
         </ul>
+
+        <nav aria-label="Institucional" className="flex flex-wrap justify-center gap-x-[20px] gap-y-[8px] text-sm text-foreground">
+          <Link href="/sobre" className="hover:text-primary hover:underline">Sobre</Link>
+          <Link href="/contato" className="hover:text-primary hover:underline">Contato</Link>
+          <Link href="/privacidade" className="hover:text-primary hover:underline">Privacidade</Link>
+          <Link href="/termos" className="hover:text-primary hover:underline">Termos de Uso</Link>
+        </nav>
 
         <div id="copyright" className="mt-[18px] mb-[5px] text-sm text-[#666]">
           &copy; {ano} Vértice Mental. Por Gabriel Gonçalves.

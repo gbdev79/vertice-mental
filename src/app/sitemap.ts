@@ -8,6 +8,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${SITE_URL}/` },
     { url: `${SITE_URL}/blog` },
+    { url: `${SITE_URL}/sobre` },
+    { url: `${SITE_URL}/contato` },
+    { url: `${SITE_URL}/privacidade` },
+    { url: `${SITE_URL}/termos` },
     // Artigos ainda sem texto ficam fora até serem escritos
     ...artigos
       .filter((artigo) => textoPuro(artigo.conteudo))
