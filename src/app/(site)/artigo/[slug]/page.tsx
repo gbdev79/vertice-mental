@@ -1,8 +1,45 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { getArtigoSeo, textoPuro } from '@/utils/artigos';
+import { SITE_IMAGE, SITE_NAME } from '@/utils/site';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const artigo = await getArtigoSeo(slug).catch(() => null);
+
+  if (!artigo) return {};
+
+  const texto = textoPuro(artigo.conteudo);
+  const description =
+    artigo.subtitulo || (texto.length > 155 ? `${texto.slice(0, 154)}…` : texto) || undefined;
+  // Capas salvas como base64 não servem de imagem de compartilhamento
+  const imagem =
+    artigo.imagem && !artigo.imagem.startsWith('data:') ? artigo.imagem : SITE_IMAGE;
+  const url = `/artigo/${artigo.slug}`;
+
+  return {
+    title: artigo.titulo,
+    description,
+    alternates: { canonical: url },
+    // Página sem texto não deve ser indexada
+    robots: texto ? undefined : { index: false },
+    openGraph: {
+      type: 'article',
+      siteName: SITE_NAME,
+      locale: 'pt_BR',
+      url,
+      title: artigo.titulo,
+      description,
+      publishedTime: artigo.data_criacao,
+      images: [imagem],
+    },
+    twitter: { card: 'summary_large_image', images: [imagem] },
+  };
+}
 
 async function ArticleContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

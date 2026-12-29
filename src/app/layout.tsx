@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Lora, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { SITE_DESCRIPTION, SITE_IMAGE, SITE_NAME, SITE_URL } from "@/utils/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,8 +19,16 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Vértice Mental",
-  description: "Filosofia, cultura, espiritualidade, tecnologia e ideias que se conectam.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "pt_BR",
+    images: [SITE_IMAGE],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

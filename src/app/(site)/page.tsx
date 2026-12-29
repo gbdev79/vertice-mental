@@ -1,8 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Suspense } from 'react';
 import { createClient } from '@/utils/supabase/server';
 import ArticleCard from '@/components/ArticleCard';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 // Componente separado para buscar dados dinamicamente no servidor
 async function LatestArticlesList() {

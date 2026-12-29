@@ -4,7 +4,8 @@ import ArticleCard from '@/components/ArticleCard';
 import { createClient } from '@/utils/supabase/server';
 
 export const metadata: Metadata = {
-  title: 'Artigos | Vértice Mental',
+  title: 'Artigos',
+  alternates: { canonical: '/blog' },
   description: 'Todos os artigos do Vértice Mental sobre espiritualidade, esoterismo e prosperidade.',
 };
 
