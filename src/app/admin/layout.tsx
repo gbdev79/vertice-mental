@@ -1,9 +1,13 @@
+import { Suspense } from 'react';
 import AdminNavbar from './AdminNavbar';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col font-sans">
-      <AdminNavbar />
+      {/* usePathname() depende da URL, por isso a navbar precisa de Suspense */}
+      <Suspense fallback={<div className="h-16 bg-[#121319]" />}>
+        <AdminNavbar />
+      </Suspense>
       <main className="flex-1 p-4 md:p-8 flex justify-center">
         <div className="w-full max-w-6xl">
           {children}

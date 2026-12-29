@@ -80,7 +80,16 @@ const TAMANHOS_FONTE = [
   { label: 'Título (32px)', value: '32px' },
 ];
 
-export default function EditorForm({ artigoInicial }: { artigoInicial?: any }) {
+type ArtigoInicial = {
+  id: string | number;
+  titulo: string | null;
+  subtitulo: string | null;
+  slug: string | null;
+  imagem: string | null;
+  conteudo: string | null;
+};
+
+export default function EditorForm({ artigoInicial }: { artigoInicial?: ArtigoInicial | null }) {
   const [titulo, setTitulo] = useState(artigoInicial?.titulo || '');
   const [subtitulo, setSubtitulo] = useState(artigoInicial?.subtitulo || '');
   const [slug, setSlug] = useState(artigoInicial?.slug || '');
@@ -468,9 +477,9 @@ export default function EditorForm({ artigoInicial }: { artigoInicial?: any }) {
                 onChange={(e) => {
                   const val = e.target.value;
                   if (!val) {
-                    (editor.chain().focus() as any).unsetFontSize().run();
+                    editor.chain().focus().unsetFontSize().run();
                   } else {
-                    (editor.chain().focus() as any).setFontSize(val).run();
+                    editor.chain().focus().setFontSize(val).run();
                   }
                 }}
                 className="text-xs bg-gray-50 border border-gray-300 rounded px-2 py-1 text-gray-700 focus:outline-none focus:ring-1 focus:ring-primary"

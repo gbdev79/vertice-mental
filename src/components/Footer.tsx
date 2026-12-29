@@ -1,14 +1,15 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 
 export default function Footer() {
   const [copiado, setCopiado] = useState(false);
-  const [ano, setAno] = useState('');
-
-  useEffect(() => {
-    setAno(new Date().getFullYear().toString());
-  }, []);
+  // O ano só é lido no navegador; no prerender vale o valor fixo
+  const ano = useSyncExternalStore(
+    () => () => {},
+    () => new Date().getFullYear(),
+    () => 2026
+  );
 
   const copiarEmail = () => {
     navigator.clipboard.writeText('contato@verticemental.com.br');
@@ -51,7 +52,7 @@ export default function Footer() {
         </ul>
 
         <div id="copyright" className="mt-[18px] mb-[5px] text-sm text-[#666]">
-          &copy; {ano ? ano : '2026'} Vértice Mental. Por Gabriel Gonçalves.
+          &copy; {ano} Vértice Mental. Por Gabriel Gonçalves.
         </div>
       </div>
     </footer>
