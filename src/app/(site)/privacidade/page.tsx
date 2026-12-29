@@ -22,6 +22,13 @@ export default function PrivacidadePage() {
           operar e proteger o site.
         </li>
         <li>
+          <strong>Métricas de audiência:</strong> usamos o Vercel Web Analytics para saber quais
+          páginas são visitadas e de onde vêm as visitas. São registrados o endereço da página, o
+          site de origem, a localização aproximada (país, região e cidade), o tipo de dispositivo,
+          o sistema e o navegador, com a data e a hora. O visitante é identificado por um código
+          temporário, descartado após 24 horas.
+        </li>
+        <li>
           <strong>Contato:</strong> se você escrever para nós, recebemos seu e-mail e o que você
           incluir na mensagem, usados apenas para responder.
         </li>
@@ -32,14 +39,15 @@ export default function PrivacidadePage() {
       </p>
       <h2>Cookies</h2>
       <p>
-        Hoje não usamos cookies de publicidade nem ferramentas de análise de audiência. Há apenas
-        cookies necessários ao login da área administrativa. Se passarmos a usar anúncios,
-        afiliados ou métricas, esta página será atualizada antes.
+        Não usamos cookies de publicidade, e as métricas de audiência não usam cookies de
+        terceiros. Há cookies necessários ao login da área administrativa. Se passarmos a usar
+        anúncios ou afiliados, esta página será atualizada antes.
       </p>
       <h2>Bases legais e compartilhamento</h2>
       <p>
-        Os dados de acesso são tratados com base no legítimo interesse de manter o site seguro, e os
-        de contato, para atender ao seu pedido. Não vendemos dados. Os provedores citados podem
+        Os dados de acesso e as métricas são tratados com base no legítimo interesse de manter o
+        site seguro e entender o que é útil aos leitores, e os de contato, para atender ao seu
+        pedido. Não vendemos dados. Os provedores citados podem
         processá-los fora do Brasil.
       </p>
       <h2>Seus direitos</h2>
