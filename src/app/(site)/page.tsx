@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Suspense } from 'react';
 import { createClient } from '@/utils/supabase/server';
+import ArticleCard from '@/components/ArticleCard';
 
 // Componente separado para buscar dados dinamicamente no servidor
 async function LatestArticlesList() {
@@ -24,27 +25,7 @@ async function LatestArticlesList() {
   return (
     <>
       {artigos.map((item) => (
-        <article key={item.id} className="w-[500px] h-[480px] bg-white rounded-[12px] shadow-[0_4px_15px_rgba(0,0,0,0.2)] px-[25px] flex flex-col text-center overflow-hidden transition-transform duration-300">
-          <Image 
-            src={item.imagem || '/images/leis-hermeticas.webp'} 
-            alt={item.titulo} 
-            width={450} 
-            height={220} 
-            className="w-full h-[220px] object-cover rounded-[8px] mt-[20px] mx-auto"
-          />
-          <div className="flex-1 mt-[20px]">
-            <h3 className="text-[18px] font-serif font-bold text-heading m-0">
-              {item.titulo}
-            </h3>
-            <p className="text-gray-600 mt-[10px] line-clamp-2">
-              {item.subtitulo}
-            </p>
-          </div>
-          <hr className="my-[10px] mx-auto w-1/2 border-gray-200" />
-          <Link href={`/artigo/${item.slug}`} className="mb-[25px] text-[20px] font-serif font-bold hover:scale-110 hover:text-primary hover:underline underline-offset-[2px] transition-all cursor-pointer">
-            Ler artigo completo
-          </Link>
-        </article>
+        <ArticleCard key={item.id} artigo={item} />
       ))}
     </>
   );
