@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Suspense } from 'react';
 import { createClient } from '@/utils/supabase/server';
 import ArticleCard from '@/components/ArticleCard';
+import NewsletterForm from '@/components/NewsletterForm';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -92,40 +93,13 @@ export default function Home() {
 
       {/* Formulário de Newsletter idêntico ao original */}
       <section 
-        className="w-full flex flex-col items-center justify-center py-[30px] gap-[10px] m-0 h-[300px] font-sans"
+        className="w-full flex flex-col items-center justify-center py-[30px] gap-[10px] m-0 min-h-[300px] px-4 font-sans"
         style={{ background: 'radial-gradient(circle, var(--color-primary-dark), #1a1a1a)' }}
       >
         <h2 className="text-[40px] font-serif font-bold text-white mb-0">Seja avisado de novos artigos</h2>
         <hr className="mx-auto mt-0 mb-[40px] h-[1px] border-none w-[300px] bg-gradient-to-r from-transparent via-primary to-transparent" />
 
-        <form className="flex flex-row gap-[20px] flex-wrap justify-center w-full max-w-[1200px]" action="#">
-          <fieldset className="flex flex-row gap-[20px] flex-wrap justify-center border-none p-0">
-            <p className="m-0">
-              <input 
-                type="text" 
-                placeholder="Digite seu nome" 
-                className="bg-input-bg text-white rounded-[5px] p-[10px] border border-[#666] w-[300px] transition-all duration-300 hover:bg-input-hover focus:outline-none focus:bg-[#1a1a1a] focus:border-input-focus focus:shadow-[0_0_10px_var(--color-input-focus)]"
-                required 
-              />
-            </p>
-            <p className="m-0">
-              <input 
-                type="email" 
-                placeholder="seuemail@exemplo.com" 
-                className="bg-input-bg text-white rounded-[5px] p-[10px] border border-[#666] w-[300px] transition-all duration-300 hover:bg-input-hover focus:outline-none focus:bg-[#1a1a1a] focus:border-input-focus focus:shadow-[0_0_10px_var(--color-input-focus)]"
-                required 
-              />
-            </p>
-            <p className="m-0 flex justify-center">
-              <button 
-                type="submit" 
-                className="self-center px-[15px] py-[10px] border-none rounded-[5px] transition-all duration-300 text-white font-bold bg-gradient-to-br from-primary-light to-primary hover:scale-110 hover:shadow-[0_0_5px_var(--color-primary),0_0_15px_var(--color-primary),0_0_25px_var(--color-primary)] outline-none cursor-pointer"
-              >
-                Cadastrar
-              </button>
-            </p>
-          </fieldset>
-        </form>
+        <NewsletterForm />
       </section>
     </div>
   );

@@ -29,13 +29,19 @@ export default function PrivacidadePage() {
           temporário, descartado após 24 horas.
         </li>
         <li>
+          <strong>Newsletter:</strong> se você se cadastrar, guardamos seu nome, e-mail e a data em
+          uma planilha do Google, e usamos o Resend para enviar o e-mail de boas-vindas. Os dados
+          servem para enviar materiais e avisos do Vértice Mental, com base no seu consentimento, e
+          ficam guardados até você pedir a remoção.
+        </li>
+        <li>
           <strong>Contato:</strong> se você escrever para nós, recebemos seu e-mail e o que você
           incluir na mensagem, usados apenas para responder.
         </li>
       </ul>
       <p>
-        O site não exige cadastro de leitores. O formulário de aviso de novos artigos ainda não está
-        ativo e não armazena dados.
+        A leitura do site não exige cadastro. A newsletter é opcional, e você pode sair dela a
+        qualquer momento respondendo a um dos nossos e-mails.
       </p>
       <h2>Cookies</h2>
       <p>
